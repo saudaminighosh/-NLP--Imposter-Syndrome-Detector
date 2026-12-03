@@ -1,0 +1,6 @@
+.env
+credentials.txt
+__pycache__/
+.vscode/
+*.csv
+!test_labels.csv
