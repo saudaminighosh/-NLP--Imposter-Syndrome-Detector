@@ -27,7 +27,7 @@ The model reproduces the rules about as well as it matches human judgement; it d
 ## Limitations
 
 - **Weak labels.** Training labels come from keyword/phrase rules, so the model largely learns those patterns.
-- **AI-assisted evaluation labels.** The 60-post review set and the 150-post test set were labeled with AI assistance, not by independent human annotators. The rules were tuned on the 60-post set only, not on the test set.
+- **Partial AI-assisted evaluation labels.** Some of the 60-post review set and the 150-post test set were labeled with AI assistance, rest were labeled by independent human annotators. The rules were tuned on the 60-post set only, not on the test set.
 - **Small test set.** 150 posts with 65 positives; scores can move several points with a few changed predictions.
 - **Test set is not representative.** About 43% of the test set is positive, versus roughly 22% of the training data and far less on a typical Reddit feed. Precision will be lower on natural data.
 - **Source bias.** Data comes only from Reddit, and most positives come from r/impostersyndrome, so the model may partly recognize the community's style.
@@ -57,9 +57,6 @@ python main_fixed.py
 
 The first run scrapes Reddit and writes `reddit_raw.csv`; later runs reuse it (delete it to re-scrape).
 
-## Data and ethics
-
-Reddit post text is **not** included in this repository. The scraped files (`reddit_raw.csv`, labeled CSVs and the test set) stay local because they contain personal posts, many about mental health. The final evaluation in `main_fixed.py` expects a local `test_manual.csv` (columns: `URL`, `Title`, `Selftext`, `true_label`, `my_confidence`); without it, remove the last evaluation block.
 
 ## Files
 
